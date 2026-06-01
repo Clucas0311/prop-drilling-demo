@@ -1,0 +1,35 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #f6f3ee;
+  margin: 0;
+}
+
+.app {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.snack-list {
+  display: flex;
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.snack-card,
+.cart {
+  background: white;
+  border: 2px solid #ddd;
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.emoji {
+  font-size: 3rem;
+}
+
+button {
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+}

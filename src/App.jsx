@@ -1,18 +1,65 @@
+import { useState } from "react";
 import { SNACKS } from "./data";
 import SnackList from "./components/SnakeList";
 import "./App.css";
+import Cart from "./components/Cart";
 
 export default function App() {
+  const [cart, setCart] = useState([]);
+
+  function addToCart(snack) {
+    setCart((previousCart) => {
+      // Locate the item inside our cart.
+      const itemExists = previousCart.find((item) => item.id === snack.id);
+
+      // If the itemExists
+      if (itemExists) {
+        return previousCart.map((item) => {
+          return item.id === snack.id
+            ? { ...item, quanity: item.quanity + 1 }
+            : item;
+        });
+      } else {
+        // Create a new item
+        const newCartItem = {
+          ...snack,
+          quanity: 1,
+        };
+        // Add Item to our cart
+        return [...previousCart, newCartItem];
+      }
+    });
+  }
+
+  function removeFromCart(itemToRemove) {
+    setCart((previousCart) => {
+      return (
+        previousCart
+          .map((item) => {
+            // If item is already un the cart
+            if (item.id === itemToRemove.id) {
+              // lower its quanity
+              return { ...item, quanity: item.quanity - 1 };
+            } else {
+              // Otherwise if its not the item we're looking for leave it alone
+              return item;
+            }
+          })
+          // If the quanity is less than 0 remove it from the cart
+          .filter((item) => item.quanity > 0)
+      );
+    });
+  }
+
   return (
     <main className="app">
       <h1>Snack Shop</h1>
-
-      <SnackList snacks={SNACKS} />
-
-      <section className="cart">
-        <h2>Cart</h2>
-        <p>Items in cart: </p>
-      </section>
+      <SnackList
+        snacks={SNACKS}
+        addToCart={addToCart}
+        removeFromCart={removeFromCart}
+      />
+      <Cart cart={cart} />
     </main>
   );
 }

@@ -1,11 +1,28 @@
 import React from "react";
 
-const CartItem = ({ item }) => {
+const CartItem = ({ item, removeFromCart, addToCart }) => {
   return (
     <li className="cart-item">
-      <span>{item.emoji}</span>
-      <span>{item.name}</span>
-      <strong> Qty: {item.quanity}</strong>
+      <div className="cart-info">
+        <span className="cart-emoji">{item.emoji}</span>
+
+        <div>
+          <h4>{item.name}</h4>
+          <p>${item.price}</p>
+        </div>
+      </div>
+
+      <div className="quantity-controls">
+        <button className="quantity-btn" onClick={() => removeFromCart(item)}>
+          −
+        </button>
+
+        <span className="quantity">{item.quantity}</span>
+
+        <button className="quantity-btn" onClick={() => addToCart(item)}>
+          +
+        </button>
+      </div>
     </li>
   );
 };

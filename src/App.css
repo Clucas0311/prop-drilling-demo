@@ -10,6 +10,12 @@ body {
   padding: 2rem;
 }
 
+.layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2rem;
+}
+
 .snack-list {
   display: flex;
   gap: 1rem;
@@ -32,4 +38,72 @@ body {
 button {
   padding: 0.5rem 1rem;
   cursor: pointer;
+}
+
+.cart-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+
+  padding: 1rem 0;
+  border-bottom: 1px solid #ddd;
+}
+
+.cart-item:last-child {
+  border-bottom: none;
+}
+
+.cart-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.cart-emoji {
+  font-size: 2rem;
+}
+
+.cart-info h4 {
+  margin: 0;
+}
+
+.cart-info p {
+  margin: 0.25rem 0 0;
+  color: #777;
+}
+
+.quantity-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.quantity-btn {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+
+  border: none;
+  border-radius: 50%;
+
+  font-size: 1.1rem;
+  font-weight: bold;
+  background: #f2f2f2;
+}
+
+.quantity-btn:hover {
+  background: #ddd;
+}
+
+.quantity {
+  min-width: 20px;
+  text-align: center;
+  font-weight: bold;
 }

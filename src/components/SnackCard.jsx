@@ -1,4 +1,4 @@
-export default function SnackCard({ snack, addToCart, removeFromCart }) {
+export default function SnackCard({ snack, addToCart }) {
   return (
     <li className="snack-card">
       <span className="emoji">{snack.emoji}</span>
@@ -6,7 +6,6 @@ export default function SnackCard({ snack, addToCart, removeFromCart }) {
       <p>${snack.price}</p>
 
       <button onClick={() => addToCart(snack)}>Add to cart</button>
-      <button onClick={() => removeFromCart(snack)}>Remove From Cart</button>
     </li>
   );
 }

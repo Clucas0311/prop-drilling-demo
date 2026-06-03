@@ -16,14 +16,14 @@ export default function App() {
       if (itemExists) {
         return previousCart.map((item) => {
           return item.id === snack.id
-            ? { ...item, quanity: item.quanity + 1 }
+            ? { ...item, quantity: item.quantity + 1 }
             : item;
         });
       } else {
         // Create a new item
         const newCartItem = {
           ...snack,
-          quanity: 1,
+          quantity: 1,
         };
         // Add Item to our cart
         return [...previousCart, newCartItem];
@@ -39,14 +39,14 @@ export default function App() {
             // If item is already un the cart
             if (item.id === itemToRemove.id) {
               // lower its quanity
-              return { ...item, quanity: item.quanity - 1 };
+              return { ...item, quantity: item.quantity - 1 };
             } else {
               // Otherwise if its not the item we're looking for leave it alone
               return item;
             }
           })
-          // If the quanity is less than 0 remove it from the cart
-          .filter((item) => item.quanity > 0)
+          // If the quantity is less than 0 remove it from the cart
+          .filter((item) => item.quantity > 0)
       );
     });
   }
@@ -59,7 +59,7 @@ export default function App() {
         addToCart={addToCart}
         removeFromCart={removeFromCart}
       />
-      <Cart cart={cart} />
+      <Cart cart={cart} addToCart={addToCart} removeFromCart={removeFromCart} />
     </main>
   );
 }

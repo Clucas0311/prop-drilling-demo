@@ -1,6 +1,8 @@
 import React from "react";
+import { useCart } from "../context/CartContext";
 
-const CartItem = ({ item, removeFromCart, addToCart }) => {
+const CartItem = ({ item }) => {
+  const { addToCart, removeFromCart } = useCart();
   return (
     <li className="cart-item">
       <div className="cart-info">
